@@ -344,14 +344,12 @@ export function ResumeAnalyzer({ userEmail, onRolesDetected }: Props) {
   if (analysing) return (
     <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#fff" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
-        <Loader2 size={28} style={{ color: "#3b82f6", animation: "spin 1s linear infinite" }} />
         <div style={{ width: 240, height: 4, background: "#f3f4f6", borderRadius: 2, overflow: "hidden", position: "relative" }}>
           <div style={{ position: "absolute", top: 0, bottom: 0, width: "40%", background: "#3b82f6", borderRadius: 2, animation: "progress 1.5s ease-in-out infinite" }} />
         </div>
         <span style={{ fontSize: 13, color: "#6b7280", fontWeight: 500 }}>Scanning resume and matching skills...</span>
       </div>
       <style>{`
-        @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes progress { 
           0% { left: -40%; }
           100% { left: 100%; }
