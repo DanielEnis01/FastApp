@@ -48,7 +48,7 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
       </div>
 
       {/* Nav */}
-      <nav className="mobile-row mobile-w-full" style={{ flex: 1, display: "flex", flexDirection: "column", gap: 1, padding: "10px 10px" }}>
+      <nav className="mobile-nav-container" style={{ flex: 1, display: "flex", flexDirection: "column", gap: 1, padding: "10px 10px" }}>
         {navItems.map(({ id, label, icon }) => {
           const active = activeTab === id;
           return (
@@ -98,7 +98,7 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
       </nav>
 
       {/* Settings */}
-      <div className="mobile-w-full" style={{ padding: "10px 10px", borderTop: "1px solid #e2e6f0", display: "flex" }}>
+      <div className="mobile-settings-container" style={{ padding: "10px 10px", borderTop: "1px solid #e2e6f0", display: "flex" }}>
         {(() => {
           const active = activeTab === "settings";
           return (
