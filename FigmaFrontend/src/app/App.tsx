@@ -21,6 +21,9 @@ export default function App() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
+      if (!currentUser) {
+        setActiveTab("apply");
+      }
       setLoading(false);
     });
     return () => unsubscribe();
@@ -67,10 +70,10 @@ export default function App() {
   };
 
   return (
-    <div style={{ position: "fixed", inset: 0, display: "flex", background: "#ffffff", color: "#0e1730", overflow: "hidden" }}>
+    <div className="mobile-col" style={{ position: "fixed", inset: 0, display: "flex", background: "#ffffff", color: "#0e1730", overflow: "hidden" }}>
       <NotificationDaemon userEmail={user.email} />
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
-      <main style={{ flex: 1, overflowY: "auto", height: "100%", background: "#ffffff" }}>
+      <main className="mobile-main-content" style={{ flex: 1, overflowY: "auto", height: "100%", background: "#ffffff" }}>
         {renderContent()}
       </main>
     </div>

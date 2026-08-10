@@ -427,24 +427,26 @@ export function Apply({ userEmail }: { userEmail: string }) {
       </AnimatePresence>
 
       {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 24px", borderBottom: "1px solid #f0f0f0", flexShrink: 0 }}>
-        <div>
+      <div className="mobile-col mobile-h-auto" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 24px", borderBottom: "1px solid #f0f0f0", flexShrink: 0 }}>
+        <div className="mobile-w-full" style={{ marginBottom: "12px" }}>
           <h1 style={{ fontSize: 16, fontWeight: 700, color: "#111827", margin: 0 }}>Applications</h1>
-          <p style={{ fontSize: 11, color: "#9ca3af", marginTop: 2 }}>Click a cell to edit · Enter to save · Escape to cancel</p>
+          <p style={{ fontSize: 11, color: "#9ca3af", margin: "2px 0 0 0" }}>Click a cell to edit · Enter to save · Escape to cancel</p>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        <div className="mobile-row mobile-flex-wrap mobile-w-full" style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <div className="mobile-grid-2 mobile-w-full" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
           {[
             { label: "Total",      value: stats.total,      color: "#111827" },
             { label: "Interviews", value: stats.interviews, color: "#374151" },
             { label: "OAs",        value: stats.oas,        color: "#374151" },
             { label: "Offers",     value: stats.offers,     color: "#374151" },
           ].map((s) => (
-            <div key={s.label} style={{ textAlign: "center" }}>
+            <div key={s.label} style={{ textAlign: "center", flex: 1 }}>
               <div style={{ fontSize: 18, fontWeight: 700, color: s.color, lineHeight: 1 }}>{s.value}</div>
               <div style={{ fontSize: 10, color: "#9ca3af", marginTop: 2, textTransform: "uppercase", letterSpacing: "0.04em" }}>{s.label}</div>
             </div>
           ))}
-          <div style={{ width: 1, height: 28, background: "#f0f0f0" }} />
+          </div>
+          <div className="mobile-hide" style={{ width: 1, height: 28, background: "#f0f0f0" }} />
           
           <input 
             type="file" 
@@ -463,9 +465,9 @@ export function Apply({ userEmail }: { userEmail: string }) {
           </button>
 
           <button onClick={addRow}
-            style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 14px", borderRadius: 6, background: "#111827", color: "#fff", fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0 }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "#1f2937")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "#111827")}>
+            style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 14px", borderRadius: 6, background: "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)", color: "#fff", fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0, transition: "opacity 0.15s" }}
+            onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.9")}
+            onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}>
             <Plus size={14} /> Add Row
           </button>
         </div>
@@ -487,7 +489,7 @@ export function Apply({ userEmail }: { userEmail: string }) {
             <button onClick={cancelEdit} style={{ display: "flex", alignItems: "center", gap: 4, padding: "3px 10px", borderRadius: 5, background: "#fff", color: "#6b7280", fontSize: 11, fontWeight: 500, border: "1px solid #e5e7eb", cursor: "pointer" }}>
               <X size={10} /> Cancel
             </button>
-            <button onClick={saveEdit} style={{ display: "flex", alignItems: "center", gap: 4, padding: "3px 10px", borderRadius: 5, background: "#111827", color: "#fff", fontSize: 11, fontWeight: 600, border: "none", cursor: "pointer" }}>
+            <button onClick={saveEdit} style={{ display: "flex", alignItems: "center", gap: 4, padding: "3px 10px", borderRadius: 5, background: "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)", color: "#fff", fontSize: 11, fontWeight: 600, border: "none", cursor: "pointer" }}>
               <Save size={10} /> Save
             </button>
           </>
@@ -498,19 +500,22 @@ export function Apply({ userEmail }: { userEmail: string }) {
         </span>
       </div>
 
-      {/* Column headers */}
-      <div style={{ display: "grid", gridTemplateColumns: COLS.map((c) => c.width).join(" "), padding: "0 24px", borderBottom: "1px solid #f0f0f0", background: "#fafafa", flexShrink: 0 }}>
-        {COLS.map((col) => (
-          <div key={col.key} style={{ padding: "8px 8px" }}>
-            {col.sortable
-              ? <SortHeader label={col.label} active={sortCol === col.key} dir={sortCol === col.key ? sortDir : null} onClick={() => toggleSort(col.key)} />
-              : <span style={{ fontSize: 10, fontWeight: 600, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.06em" }}>{col.label}</span>}
+      {/* Table Wrapper for Mobile */}
+      <div className="mobile-scroll-x" style={{ flex: 1, display: "flex", flexDirection: "column", width: "100%" }}>
+        <div style={{ minWidth: 900, display: "flex", flexDirection: "column", flex: 1 }}>
+          {/* Column headers */}
+          <div style={{ display: "grid", gridTemplateColumns: COLS.map((c) => c.width).join(" "), padding: "0 24px", borderBottom: "1px solid #f0f0f0", background: "#fafafa", flexShrink: 0 }}>
+            {COLS.map((col) => (
+              <div key={col.key} style={{ padding: "8px 8px" }}>
+                {col.sortable
+                  ? <SortHeader label={col.label} active={sortCol === col.key} dir={sortCol === col.key ? sortDir : null} onClick={() => toggleSort(col.key)} />
+                  : <span style={{ fontSize: 10, fontWeight: 600, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.06em" }}>{col.label}</span>}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      {/* Rows */}
-      <div style={{ overflowY: "auto", flex: 1 }}>
+          {/* Rows */}
+          <div style={{ overflowY: "auto", flex: 1 }}>
         {sorted.length === 0 && (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "64px 0", color: "#d1d5db", fontSize: 13 }}>
             {filterText ? "No results match your filter." : "No applications yet — click Add Row to get started."}
@@ -579,6 +584,8 @@ export function Apply({ userEmail }: { userEmail: string }) {
             </div>
           );
         })}
+          </div>
+        </div>
       </div>
 
       {/* Add row footer */}

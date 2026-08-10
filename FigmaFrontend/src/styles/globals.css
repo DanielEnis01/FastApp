@@ -371,3 +371,52 @@ html {
     animation: none;
   }
 }
+
+/* ===== MOBILE RESPONSIVENESS ===== */
+@media (max-width: 768px) {
+  .mobile-col { flex-direction: column !important; }
+  .mobile-row { flex-direction: row !important; }
+  .mobile-hide { display: none !important; }
+  
+  /* Layout utilities */
+  .mobile-w-full { width: 100% !important; }
+  .mobile-h-auto { height: auto !important; }
+  .mobile-p-4 { padding: 16px !important; }
+  .mobile-scroll-x { 
+    overflow-x: auto !important; 
+    white-space: nowrap !important; 
+    padding-bottom: 12px !important;
+  }
+  .mobile-flex-wrap { flex-wrap: wrap !important; }
+  .mobile-grid-1 { grid-template-columns: 1fr !important; }
+  .mobile-grid-2 { grid-template-columns: 1fr 1fr !important; }
+  
+  /* Sidebar bottom navigation overrides */
+  .mobile-bottom-nav {
+    flex-direction: row !important;
+    width: 100% !important;
+    height: 70px !important;
+    border-right: none !important;
+    border-top: 1px solid #e2e6f0 !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 50 !important;
+    padding: 0 !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+  }
+  .mobile-nav-item {
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 6px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border: none !important;
+    background: transparent !important;
+    flex: 1 !important;
+  }
+  .mobile-main-content {
+    margin-bottom: 70px !important; /* Space for bottom nav */
+  }
+}

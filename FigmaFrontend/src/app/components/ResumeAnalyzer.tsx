@@ -283,7 +283,7 @@ export function ResumeAnalyzer({ userEmail, onRolesDetected }: Props) {
           <p style={{ fontSize: 11, color: "#9ca3af", marginTop: 2 }}>Upload your resume to get a full breakdown of your fit and skills</p>
         </div>
 
-        <div style={{ display: "flex", flex: 1, minHeight: 0 }}>
+        <div className="mobile-col" style={{ display: "flex", flex: 1, minHeight: 0 }}>
           {/* Drop zone — fills left side */}
           <div style={{ flex: 1, padding: 24, display: "flex", flexDirection: "column" }}>
             <div
@@ -306,7 +306,7 @@ export function ResumeAnalyzer({ userEmail, onRolesDetected }: Props) {
                 </div>
                 <p style={{ fontSize: 15, fontWeight: 600, color: "#111827", margin: 0 }}>Drop your resume here</p>
                 <p style={{ fontSize: 12, color: "#9ca3af", margin: 0 }}>PDF, DOCX, or TXT</p>
-                <span style={{ marginTop: 8, padding: "6px 16px", borderRadius: 6, background: "#111827", color: "#fff", fontSize: 12, fontWeight: 600 }}>Browse files</span>
+                <span style={{ marginTop: 8, padding: "6px 16px", borderRadius: 6, background: "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)", color: "#fff", fontSize: 12, fontWeight: 600 }}>Browse files</span>
               </div>
               <input ref={fileRef} type="file" accept=".pdf,.docx,.doc,.txt" style={{ display: "none" }}
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
@@ -314,7 +314,7 @@ export function ResumeAnalyzer({ userEmail, onRolesDetected }: Props) {
           </div>
 
           {/* Past Scans Sidebar */}
-          <div style={{ width: 300, borderLeft: "1px solid #f0f0f0", background: "#fafafa", display: "flex", flexDirection: "column" }}>
+          <div className="mobile-w-full mobile-h-auto" style={{ width: 300, borderLeft: "1px solid #f0f0f0", background: "#fafafa", display: "flex", flexDirection: "column" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid #f0f0f0" }}>
               <h2 style={{ fontSize: 13, fontWeight: 600, color: "#111827", margin: 0 }}>Past Scans</h2>
             </div>
@@ -369,12 +369,12 @@ export function ResumeAnalyzer({ userEmail, onRolesDetected }: Props) {
     <div style={{ height: "100%", overflowY: "auto", background: "#fff" }}>
       <div style={{ maxWidth: 1000, margin: "0 auto", paddingBottom: 40 }}>
         {/* Header */}
-        <div style={{ padding: "14px 24px", borderBottom: "1px solid #f0f0f0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div>
+        <div className="mobile-col mobile-h-auto" style={{ padding: "14px 24px", borderBottom: "1px solid #f0f0f0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="mobile-w-full" style={{ marginBottom: "12px" }}>
           <h1 style={{ fontSize: 16, fontWeight: 700, color: "#111827", margin: 0 }}>Resume Analysis</h1>
-          <p style={{ fontSize: 11, color: "#9ca3af", marginTop: 2 }}>Based on detected content — results are simulated</p>
+          <p style={{ fontSize: 11, color: "#9ca3af", margin: "2px 0 0 0" }}>Based on detected content — results are simulated</p>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div className="mobile-row mobile-w-full mobile-flex-wrap" style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 10px", border: "1px solid #e5e7eb", borderRadius: 6 }}>
             <FileText size={12} style={{ color: "#9ca3af" }} />
             <span style={{ fontSize: 12, color: "#6b7280" }}>{file?.name}</span>
@@ -393,7 +393,7 @@ export function ResumeAnalyzer({ userEmail, onRolesDetected }: Props) {
       <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
 
         {/* ── Stat row ── */}
-        <div style={{ display: "grid", gridTemplateColumns: "auto 1fr 1fr 1fr", gap: 10 }}>
+        <div className="mobile-grid-1" style={{ display: "grid", gridTemplateColumns: "auto 1fr 1fr 1fr", gap: 10 }}>
 
           {/* Score */}
           <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", border: "1px solid #e5e7eb", borderRadius: 8, background: "#fff" }}>
@@ -436,7 +436,7 @@ export function ResumeAnalyzer({ userEmail, onRolesDetected }: Props) {
         </div>
 
         {/* ── Main 3-col grid ── */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+        <div className="mobile-grid-1" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
 
           {/* Matching roles */}
           <Section title="Top Matching Roles">
@@ -534,12 +534,13 @@ export function ResumeAnalyzer({ userEmail, onRolesDetected }: Props) {
             style={{
               display: "inline-flex", alignItems: "center", gap: 6,
               padding: "7px 14px", borderRadius: 6, fontSize: 12, fontWeight: 600, border: "none",
-              background: compareText.trim() ? "#111827" : "#f3f4f6",
+              background: compareText.trim() ? "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)" : "#f3f4f6",
               color: compareText.trim() ? "#fff" : "#9ca3af",
               cursor: compareText.trim() ? "pointer" : "not-allowed",
+              transition: "opacity 0.15s"
             }}
-            onMouseEnter={(e) => { if (compareText.trim()) e.currentTarget.style.background = "#1f2937"; }}
-            onMouseLeave={(e) => { if (compareText.trim()) e.currentTarget.style.background = "#111827"; }}
+            onMouseEnter={(e) => { if (compareText.trim()) e.currentTarget.style.opacity = "0.9"; }}
+            onMouseLeave={(e) => { if (compareText.trim()) e.currentTarget.style.opacity = "1"; }}
           >
             {comparing ? <Loader2 size={13} style={{ animation: "spin 1s linear infinite" }} /> : <ChevronRight size={13} />}
             Analyse Match

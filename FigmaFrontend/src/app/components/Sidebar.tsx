@@ -18,6 +18,7 @@ const navItems: { id: Tab; label: string; icon: React.ReactNode }[] = [
 export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
   return (
     <aside
+      className="mobile-bottom-nav"
       style={{
         width: 224,
         background: "#ffffff",
@@ -31,6 +32,7 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
     >
       {/* Logo */}
       <div
+        className="mobile-hide"
         style={{
           display: "flex",
           alignItems: "center",
@@ -46,12 +48,13 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
       </div>
 
       {/* Nav */}
-      <nav style={{ flex: 1, display: "flex", flexDirection: "column", gap: 1, padding: "10px 10px" }}>
+      <nav className="mobile-row mobile-w-full" style={{ flex: 1, display: "flex", flexDirection: "column", gap: 1, padding: "10px 10px" }}>
         {navItems.map(({ id, label, icon }) => {
           const active = activeTab === id;
           return (
             <button
               key={id}
+              className="mobile-nav-item"
               onClick={() => setActiveTab(id)}
               style={{
                 display: "flex",
@@ -88,18 +91,19 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
               <span style={{ color: active ? "#1d64d8" : "#8b92a9", flexShrink: 0, display: "flex" }}>
                 {icon}
               </span>
-              {label}
+              <span className="mobile-hide" style={{ fontSize: 13, fontWeight: active ? 600 : 400 }}>{label}</span>
             </button>
           );
         })}
       </nav>
 
       {/* Settings */}
-      <div style={{ padding: "10px 10px", borderTop: "1px solid #e2e6f0" }}>
+      <div className="mobile-w-full" style={{ padding: "10px 10px", borderTop: "1px solid #e2e6f0", display: "flex" }}>
         {(() => {
           const active = activeTab === "settings";
           return (
             <button
+              className="mobile-nav-item"
               onClick={() => setActiveTab("settings")}
               style={{
                 display: "flex",
@@ -137,7 +141,7 @@ export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
                 size={16}
                 style={{ color: active ? "#1d64d8" : "#8b92a9", flexShrink: 0 }}
               />
-              Settings
+              <span className="mobile-hide" style={{ fontSize: 13, fontWeight: active ? 600 : 400 }}>Settings</span>
             </button>
           );
         })()}

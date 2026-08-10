@@ -456,20 +456,28 @@ export function Interviews({ userEmail }: { userEmail: string }) {
   return (
     <div style={{ height: "100%", overflowY: "auto", background: "#fff" }}>
       {/* Header */}
-      <div style={{ padding: "14px 24px", borderBottom: "1px solid #f0f0f0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div>
+      <div className="mobile-col mobile-h-auto" style={{ padding: "14px 24px", borderBottom: "1px solid #f0f0f0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="mobile-w-full" style={{ marginBottom: "12px" }}>
           <h1 style={{ fontSize: 16, fontWeight: 700, color: "#111827", margin: 0 }}>Interviews & OAs</h1>
-          <p style={{ fontSize: 11, color: "#9ca3af", marginTop: 2 }}>Click a cell to edit · Double-click a row · Enter to save · Escape to cancel</p>
+          <p style={{ fontSize: 11, color: "#9ca3af", margin: "2px 0 0 0" }}>Click a cell to edit · Double-click a row · Enter to save · Escape to cancel</p>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 10px", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 6, maxWidth: 220 }}>
+        <div className="mobile-w-full" style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 10px", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 6, maxWidth: "100%" }}>
           <Search size={12} style={{ color: "#9ca3af", flexShrink: 0 }} />
           <input value={filter} onChange={(e) => setFilter(e.target.value.toLowerCase())} placeholder="Filter by company or role…"
             style={{ flex: 1, background: "transparent", border: "none", outline: "none", fontSize: 12, color: "#111827", fontFamily: "inherit" }} />
           {filter && <button onClick={() => setFilter("")} style={{ background: "none", border: "none", cursor: "pointer", color: "#9ca3af", display: "flex", padding: 0 }}><X size={11} /></button>}
         </div>
       </div>
-      <InterviewsTable filter={filter} userEmail={userEmail} />
-      <OAsTable filter={filter} userEmail={userEmail} />
+      <div className="mobile-scroll-x" style={{ width: "100%" }}>
+        <div style={{ minWidth: 900 }}>
+          <InterviewsTable filter={filter} userEmail={userEmail} />
+        </div>
+      </div>
+      <div className="mobile-scroll-x" style={{ width: "100%" }}>
+        <div style={{ minWidth: 900 }}>
+          <OAsTable filter={filter} userEmail={userEmail} />
+        </div>
+      </div>
     </div>
   );
 }
